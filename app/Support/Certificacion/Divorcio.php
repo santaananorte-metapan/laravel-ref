@@ -5,7 +5,7 @@ namespace App\Support\Certificacion;
 class Divorcio extends Certificacion
 {
     public const ACTO = 'Divorcio';
-    protected const LIBRO = 'LIBRO DE DIVORCIOS';
+    protected const LIBRO = 'libro de divorcios';
     protected const FECHA = 'FechaSentencia';
     protected const NECESARIOS = ['FechaSentencia' => 'fecha de la sentencia', 'FechaEjecutoria' => 'fecha en que quedó ejecutoriada',
         'FuncionarioNotario' => 'juez o funcionario', 'CausaDivorcio' => 'causa del divorcio'];

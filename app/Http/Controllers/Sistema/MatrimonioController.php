@@ -12,12 +12,12 @@ use Mpdf\Mpdf;
 
 class MatrimonioController extends Controller
 {
-    private string $tabla = 'PARTIDA DE MATRIMONIO';
+    private string $tabla = 'partida de matrimonio';
 
     /** Pantalla principal: filtros + contenedor de la tabla (AJAX). */
     public function index()
     {
-        $municipios = DB::table('MUNICIPIO')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
+        $municipios = DB::table('municipio')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
         $total = DB::table($this->tabla)->count();
 
         return view('admin.partidas.matrimonio.index', compact('municipios', 'total'));
@@ -27,7 +27,7 @@ class MatrimonioController extends Controller
     private function construirQuery(Request $r)
     {
         $q = DB::table($this->tabla . ' as n')
-            ->leftJoin('MUNICIPIO as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
+            ->leftJoin('municipio as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
 
         if ($r->filled('q')) {
             $palabras = preg_split('/\s+/', trim($r->input('q')));
@@ -102,7 +102,7 @@ class MatrimonioController extends Controller
     public function show($id)
     {
         $p = Matrimonio::findOrFail($id);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         return view('admin.partidas.matrimonio.detalle', compact('p', 'municipio'));
     }
@@ -111,7 +111,7 @@ class MatrimonioController extends Controller
     public function pdf($id)
     {
         $p = Matrimonio::findOrFail($id);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         $html = view('admin.partidas.matrimonio.pdf', compact('p', 'municipio'))->render();
 

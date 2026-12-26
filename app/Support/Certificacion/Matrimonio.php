@@ -5,7 +5,7 @@ namespace App\Support\Certificacion;
 class Matrimonio extends Certificacion
 {
     public const ACTO = 'Matrimonio';
-    protected const LIBRO = 'LIBRO DE MATRIMONIOS';
+    protected const LIBRO = 'libro de matrimonios';
     protected const FECHA = 'FechaMatrimonio';
     protected const NECESARIOS = ['LugarMatrimonio' => 'lugar del matrimonio', 'FuncionarioNotario' => 'funcionario o notario',
         'Régimen Patrimonial' => 'régimen patrimonial', 'NombreTestigo_1' => 'testigos'];

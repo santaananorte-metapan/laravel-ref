@@ -5,7 +5,7 @@ namespace App\Support\Certificacion;
 class Defuncion extends Certificacion
 {
     public const ACTO = 'Defunción';
-    protected const LIBRO = 'LIBRO DE DEFUNCIONES';
+    protected const LIBRO = 'libro de defunciones';
     protected const FECHA = 'FechaFallecimiento';
     protected const NECESARIOS = ['Nombre' => 'nombre', 'FechaFallecimiento' => 'fecha de fallecimiento', 'HoraFallecimiento' => 'hora de fallecimiento',
         'LugarFallecimiento' => 'lugar de fallecimiento', 'Motivo' => 'causa de la muerte'];

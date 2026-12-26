@@ -7,11 +7,11 @@ return new class extends Migration
 {
     /**
      * Agrega una clave primaria surrogada `id` e índices de búsqueda a
-     * `PARTIDA DE NACIMIENTO` (la tabla original de Access no tiene PK).
+     * `partida de nacimiento` (la tabla original de Access no tiene PK).
      */
     public function up(): void
     {
-        DB::statement('ALTER TABLE `PARTIDA DE NACIMIENTO`
+        DB::statement('ALTER TABLE `partida de nacimiento`
             ADD COLUMN `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT FIRST,
             ADD PRIMARY KEY (`id`),
             ADD INDEX `nac_nombre_idx`   (`Nombre`),
@@ -24,7 +24,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        DB::statement('ALTER TABLE `PARTIDA DE NACIMIENTO`
+        DB::statement('ALTER TABLE `partida de nacimiento`
             DROP INDEX `nac_nombre_idx`,
             DROP INDEX `nac_ape1_idx`,
             DROP INDEX `nac_ape2_idx`,

@@ -12,12 +12,12 @@ use Mpdf\Mpdf;
 
 class NacimientoController extends Controller
 {
-    private string $tabla = 'PARTIDA DE NACIMIENTO';
+    private string $tabla = 'partida de nacimiento';
 
     /** Pantalla principal: filtros + contenedor de la tabla (AJAX). */
     public function index()
     {
-        $municipios = DB::table('MUNICIPIO')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
+        $municipios = DB::table('municipio')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
         $total = DB::table($this->tabla)->count();
 
         return view('admin.partidas.nacimiento.index', compact('municipios', 'total'));
@@ -27,7 +27,7 @@ class NacimientoController extends Controller
     private function construirQuery(Request $r)
     {
         $q = DB::table($this->tabla . ' as n')
-            ->leftJoin('MUNICIPIO as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
+            ->leftJoin('municipio as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
 
         if ($r->filled('q')) {
             $palabras = preg_split('/\s+/', trim($r->input('q')));
@@ -103,7 +103,7 @@ class NacimientoController extends Controller
     public function show($id)
     {
         $p = Nacimiento::findOrFail($id);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         return view('admin.partidas.nacimiento.detalle', compact('p', 'municipio'));
     }
@@ -112,7 +112,7 @@ class NacimientoController extends Controller
     public function pdf($id)
     {
         $p = Nacimiento::findOrFail($id);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         $html = view('admin.partidas.nacimiento.pdf', compact('p', 'municipio'))->render();
 

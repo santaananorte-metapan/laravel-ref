@@ -8,11 +8,11 @@ return new class extends Migration
 {
     /** Tablas de partidas menores que reciben clave primaria surrogada `id`. */
     private array $tablas = [
-        'PARTIDA DE JUICIO',
-        'PARTIDA DE REPOSICION',
-        'PARTIDA DE UNION NO MATRIMONIAL',
-        'PARTIDA DE MODIFICACION',
-        'PARTIDA DE ADOPCION',
+        'partida de juicio',
+        'partida de reposicion',
+        'partida de union no matrimonial',
+        'partida de modificacion',
+        'partida de adopcion',
     ];
 
     public function up(): void

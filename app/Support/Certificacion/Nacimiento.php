@@ -5,7 +5,7 @@ namespace App\Support\Certificacion;
 class Nacimiento extends Certificacion
 {
     public const ACTO = 'Nacimiento';
-    protected const LIBRO = 'LIBRO DE NACIMIENTOS';
+    protected const LIBRO = 'libro de nacimientos';
     protected const TRANSCRIPCION = '/^(.*?)(\p{L}[\p{L} ]{1,79},?\s*(?:var[oó]n|hembra)\b.*naci[oó].*)$/isu';
     protected const FECHA = 'FechaNacimiento';
     protected const NECESARIOS = ['FechaNacimiento' => 'fecha de nacimiento', 'HoraNacimiento' => 'hora de nacimiento',

@@ -29,7 +29,7 @@ class CertificacionController extends Controller
             'firma'        => $firma + [
                 'tratamiento' => self::TRATAMIENTOS[0],
                 'firmante'    => '',
-                'cargo'       => DB::table('PARAMETROS')->value('TextoCargoJefeRef') ?: 'Jefa del Registro del Estado Familiar',
+                'cargo'       => DB::table('parametros')->value('TextoCargoJefeRef') ?: 'Jefa del Registro del Estado Familiar',
             ],
             'confronto'    => Auth::user()->nombre,
         ]);

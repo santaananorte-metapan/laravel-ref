@@ -23,10 +23,10 @@ class DashboardController extends Controller
         }
 
         $totales = [
-            'nacimientos' => DB::table('PARTIDA DE NACIMIENTO')->count(),
-            'matrimonios' => DB::table('PARTIDA DE MATRIMONIO')->count(),
-            'defunciones' => DB::table('PARTIDA DE DEFUNCION')->count(),
-            'divorcios'   => DB::table('PARTIDA DE DIVORCIO')->count(),
+            'nacimientos' => DB::table('partida de nacimiento')->count(),
+            'matrimonios' => DB::table('partida de matrimonio')->count(),
+            'defunciones' => DB::table('partida de defuncion')->count(),
+            'divorcios'   => DB::table('partida de divorcio')->count(),
         ];
 
         return view('admin.dashboard', compact('totales'));

@@ -7,11 +7,11 @@ return new class extends Migration
 {
     /**
      * Agrega clave primaria surrogada `id` e índices de búsqueda a
-     * `PARTIDA DE MATRIMONIO` (la tabla original de Access no tiene PK).
+     * `partida de matrimonio` (la tabla original de Access no tiene PK).
      */
     public function up(): void
     {
-        DB::statement('ALTER TABLE `PARTIDA DE MATRIMONIO`
+        DB::statement('ALTER TABLE `partida de matrimonio`
             ADD COLUMN `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT FIRST,
             ADD PRIMARY KEY (`id`),
             ADD INDEX `mat_novio_idx`    (`NombreNovio`),
@@ -25,7 +25,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        DB::statement('ALTER TABLE `PARTIDA DE MATRIMONIO`
+        DB::statement('ALTER TABLE `partida de matrimonio`
             DROP INDEX `mat_novio_idx`,
             DROP INDEX `mat_apenovio_idx`,
             DROP INDEX `mat_novia_idx`,

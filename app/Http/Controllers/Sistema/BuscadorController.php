@@ -33,13 +33,13 @@ class BuscadorController extends Controller
         $padre = ['Padre', 'PrimerApellidodelPadre', 'SegundoApellidodelPadre'];
 
         $tipos = [
-            'nacimiento' => ['tabla' => 'PARTIDA DE NACIMIENTO', 'titulo' => 'Nacimientos', 'icono' => 'fas fa-baby', 'color' => 'info',
+            'nacimiento' => ['tabla' => 'partida de nacimiento', 'titulo' => 'Nacimientos', 'icono' => 'fas fa-baby', 'color' => 'info',
                 'fechaCol' => 'FechaNacimiento', 'fechaLabel' => 'Nacimiento', 'partes' => [$persona()], 'permiso' => 'ver.nacimientos'],
-            'matrimonio' => ['tabla' => 'PARTIDA DE MATRIMONIO', 'titulo' => 'Matrimonios', 'icono' => 'fas fa-ring', 'color' => 'success',
+            'matrimonio' => ['tabla' => 'partida de matrimonio', 'titulo' => 'Matrimonios', 'icono' => 'fas fa-ring', 'color' => 'success',
                 'fechaCol' => 'FechaMatrimonio', 'fechaLabel' => 'Matrimonio', 'partes' => [$persona('Novio'), $persona('Novia')], 'permiso' => 'ver.matrimonios'],
-            'defuncion' => ['tabla' => 'PARTIDA DE DEFUNCION', 'titulo' => 'Defunciones', 'icono' => 'fas fa-cross', 'color' => 'warning',
+            'defuncion' => ['tabla' => 'partida de defuncion', 'titulo' => 'Defunciones', 'icono' => 'fas fa-cross', 'color' => 'warning',
                 'fechaCol' => 'FechaFallecimiento', 'fechaLabel' => 'Fallecimiento', 'partes' => [$persona()], 'permiso' => 'ver.defunciones'],
-            'divorcio' => ['tabla' => 'PARTIDA DE DIVORCIO', 'titulo' => 'Divorcios', 'icono' => 'fas fa-file-contract', 'color' => 'danger',
+            'divorcio' => ['tabla' => 'partida de divorcio', 'titulo' => 'Divorcios', 'icono' => 'fas fa-file-contract', 'color' => 'danger',
                 'fechaCol' => 'FechaSentencia', 'fechaLabel' => 'Sentencia', 'partes' => [$persona('Esposo'), $persona('Esposa')], 'permiso' => 'ver.divorcios'],
         ];
         foreach (PartidaMenorController::tipos() as $slug => $cfg) {
@@ -48,17 +48,17 @@ class BuscadorController extends Controller
 
         // Libro de cada tipo, y grupos de columnas de los padres y del DUI (los que no tienen, no se consultan).
         $extra = [
-            'nacimiento'   => ['LIBRO DE NACIMIENTOS', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre']],
-            'matrimonio'   => ['LIBRO DE MATRIMONIOS', [['MadreNovio'], ['MadreNovia']], [['PadreNovio'], ['PadreNovia']],
+            'nacimiento'   => ['libro de nacimientos', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre']],
+            'matrimonio'   => ['libro de matrimonios', [['MadreNovio'], ['MadreNovia']], [['PadreNovio'], ['PadreNovia']],
                 ['DUINovio', 'DUINovia', 'DUI_MadreNovio', 'DUI_MadreNovia', 'DUI_PadreNovio', 'DUI_PadreNovia']],
-            'defuncion'    => ['LIBRO DE DEFUNCIONES', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre', 'DUI_Conyuge']],
-            'divorcio'     => ['LIBRO DE DIVORCIOS', [['MadreEsposo'], ['MadreEsposa']], [['PadreEsposo'], ['PadreEsposa']],
+            'defuncion'    => ['libro de defunciones', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre', 'DUI_Conyuge']],
+            'divorcio'     => ['libro de divorcios', [['MadreEsposo'], ['MadreEsposa']], [['PadreEsposo'], ['PadreEsposa']],
                 ['DUI_Esposo', 'DUI_Esposa', 'DUI_MadreEsposo', 'DUI_MadreEsposa', 'DUI_PadreEsposo', 'DUI_PadreEsposa']],
-            'juicio'       => ['LIBRO DE JUICIOS', [], [], ['DUI']],
-            'reposicion'   => ['LIBRO DE REPOSICIONES', [$madre], [$padre], []],
-            'union-no-matrimonial' => ['LIBRO DE UNION NO MATRIMONIAL', [], [], ['DUINovio', 'DUINovia']],
-            'modificacion' => ['LIBRO DE MODIFICACIONES', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre']],
-            'adopcion'     => ['LIBRO DE ADOPCIONES', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre']],
+            'juicio'       => ['libro de juicios', [], [], ['DUI']],
+            'reposicion'   => ['libro de reposiciones', [$madre], [$padre], []],
+            'union-no-matrimonial' => ['libro de union no matrimonial', [], [], ['DUINovio', 'DUINovia']],
+            'modificacion' => ['libro de modificaciones', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre']],
+            'adopcion'     => ['libro de adopciones', [$madre], [$padre], ['DUI', 'DUI_Madre', 'DUI_Padre']],
         ];
         foreach ($extra as $slug => [$libro, $m, $p, $dui]) {
             $tipos[$slug] += ['libro' => $libro, 'madre' => $m, 'padre' => $p, 'dui' => $dui];

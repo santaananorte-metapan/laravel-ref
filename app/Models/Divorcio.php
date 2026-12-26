@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Divorcio extends Model
 {
-    protected $table = 'PARTIDA DE DIVORCIO';
+    protected $table = 'partida de divorcio';
     protected $primaryKey = 'id';
     public $incrementing = true;
     public $timestamps = false;

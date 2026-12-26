@@ -8,122 +8,122 @@ return new class extends Migration
 {
     /** Tablas del sistema REF (esquema importado del snapshot Access refdb 9.0). */
     public array $tables = [
-        'ARTICULO',
-        'Barras',
-        'BARRIO',
-        'CANTON',
-        'Caserio',
-        'Colonia',
-        'ControlBD',
-        'ControlUsuarios',
-        'DB_REF',
-        'DEPARTAMENTO',
-        'Digitadores',
-        'ESTADISTICAS',
-        'EstadisticasDeProduccion',
-        'Formato',
-        'LIBRO DE ADOPCIONES',
-        'LIBRO DE DEFUNCIONES',
-        'LIBRO DE DIVORCIOS',
-        'LIBRO DE JUICIOS',
-        'LIBRO DE MARGINACIONES',
-        'LIBRO DE MATRIMONIOS',
-        'LIBRO DE MODIFICACIONES',
-        'LIBRO DE NACIDO MUERTO',
-        'LIBRO DE NACIMIENTOS',
-        'LIBRO DE NACIMIENTOS_MAY60',
-        'LIBRO DE REGIMENES',
-        'LIBRO DE REPOSICIONES',
-        'LIBRO DE UNION NO MATRIMONIAL',
-        'MARGINACION',
-        'Master',
-        'MUNICIPIO',
-        'NACIONALIDAD',
-        'NombreTomo',
-        'PARAMETROS',
-        'ParametrosLibrosDelAño',
-        'PARENTESCO',
-        'PARTIDA DE ADOPCION',
-        'PARTIDA DE DEFUNCION',
-        'PARTIDA DE DIVORCIO',
-        'PARTIDA DE JUICIO',
-        'PARTIDA DE MATRIMONIO',
-        'PARTIDA DE MODIFICACION',
-        'PARTIDA DE NACIDO MUERTO',
-        'PARTIDA DE NACIMIENTO',
-        'PARTIDA DE NACIMIENTO_MAY60',
-        'PARTIDA DE REGIMENES',
-        'PARTIDA DE REPOSICION',
-        'PARTIDA DE UNION NO MATRIMONIAL',
-        'PARTIDA NACIMIENTO TESTIGOS',
-        'PARTIDA NACIMIENTOS TESTIGOS_MAY60',
-        'PartidasOmitidas',
-        'PERSONA',
-        'PROFESION',
-        'RESPALDOS',
-        'ServiciosBrindados',
-        'TextoAutentificacion',
-        'TEXTOCANCELACIONPARTIDASNAC',
-        'TextoMarginacion',
-        'TextoMulta',
-        'TextoSustitutoDeFirma',
-        'TIPO DE JUICIO',
-        'TIPO DE MARGINACION',
-        'TIPO DE MODIFICACION',
-        'TIPOCERTIFICACION',
-        'TipoCertificacionDef',
-        'TipoCertificacionMat',
-        'TIPOSELLO',
-        'Usuarios',
-        'Usuarios_Nivel',
-        'ZUtil',
+        'articulo',
+        'barras',
+        'barrio',
+        'canton',
+        'caserio',
+        'colonia',
+        'controlbd',
+        'controlusuarios',
+        'db_ref',
+        'departamento',
+        'digitadores',
+        'estadisticas',
+        'estadisticasdeproduccion',
+        'formato',
+        'libro de adopciones',
+        'libro de defunciones',
+        'libro de divorcios',
+        'libro de juicios',
+        'libro de marginaciones',
+        'libro de matrimonios',
+        'libro de modificaciones',
+        'libro de nacido muerto',
+        'libro de nacimientos',
+        'libro de nacimientos_may60',
+        'libro de regimenes',
+        'libro de reposiciones',
+        'libro de union no matrimonial',
+        'marginacion',
+        'master',
+        'municipio',
+        'nacionalidad',
+        'nombretomo',
+        'parametros',
+        'parametroslibrosdelaño',
+        'parentesco',
+        'partida de adopcion',
+        'partida de defuncion',
+        'partida de divorcio',
+        'partida de juicio',
+        'partida de matrimonio',
+        'partida de modificacion',
+        'partida de nacido muerto',
+        'partida de nacimiento',
+        'partida de nacimiento_may60',
+        'partida de regimenes',
+        'partida de reposicion',
+        'partida de union no matrimonial',
+        'partida nacimiento testigos',
+        'partida nacimientos testigos_may60',
+        'partidasomitidas',
+        'persona',
+        'profesion',
+        'respaldos',
+        'serviciosbrindados',
+        'textoautentificacion',
+        'textocancelacionpartidasnac',
+        'textomarginacion',
+        'textomulta',
+        'textosustitutodefirma',
+        'tipo de juicio',
+        'tipo de marginacion',
+        'tipo de modificacion',
+        'tipocertificacion',
+        'tipocertificaciondef',
+        'tipocertificacionmat',
+        'tiposello',
+        'usuarios',
+        'usuarios_nivel',
+        'zutil',
     ];
 
     public function up(): void
     {
         Schema::disableForeignKeyConstraints();
         DB::statement(<<<'SQL'
-CREATE TABLE `ARTICULO` (
+CREATE TABLE `articulo` (
   `IdArticulo` SMALLINT,
   `Articulo` LONGTEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Barras` (
+CREATE TABLE `barras` (
   `IdBuscar` VARCHAR(1),
   `Cambiar` VARCHAR(1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `BARRIO` (
+CREATE TABLE `barrio` (
   `IdMunicipio` VARCHAR(4),
   `IdBarrio` INT,
   `Barrio` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `CANTON` (
+CREATE TABLE `canton` (
   `IdMunicipio` VARCHAR(4),
   `IdCanton` INT,
   `Canton` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Caserio` (
+CREATE TABLE `caserio` (
   `IdMunicipio` VARCHAR(4),
   `IdCaserio` INT,
   `Caserio` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Colonia` (
+CREATE TABLE `colonia` (
   `IdMunicipio` VARCHAR(4),
   `IdColonia` INT,
   `Colonia` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `ControlBD` (
+CREATE TABLE `controlbd` (
   `Id_Usuario` INT,
   `Clave` VARCHAR(10),
   `Nombre` VARCHAR(20),
@@ -131,14 +131,14 @@ CREATE TABLE `ControlBD` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `ControlUsuarios` (
+CREATE TABLE `controlusuarios` (
   `Clave` VARCHAR(10),
   `Nombre` VARCHAR(20),
   `Nivel` SMALLINT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `DB_REF` (
+CREATE TABLE `db_ref` (
   `Id_Usuario` INT,
   `Clave` VARCHAR(10),
   `Nombre` VARCHAR(20),
@@ -146,20 +146,20 @@ CREATE TABLE `DB_REF` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `DEPARTAMENTO` (
+CREATE TABLE `departamento` (
   `IdDepartamento` VARCHAR(2),
   `Departamento` VARCHAR(15)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Digitadores` (
+CREATE TABLE `digitadores` (
   `IdDigitadora` INT,
   `IdMunicipio` VARCHAR(4),
   `Nombre` VARCHAR(150)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `ESTADISTICAS` (
+CREATE TABLE `estadisticas` (
   `Sesion` INT,
   `FechaSesion` DATETIME NULL,
   `DigNac` INT,
@@ -205,7 +205,7 @@ CREATE TABLE `ESTADISTICAS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `EstadisticasDeProduccion` (
+CREATE TABLE `estadisticasdeproduccion` (
   `Sesión` INT,
   `IdMunicipio` VARCHAR(4),
   `FechaSesion` DATETIME NULL,
@@ -230,13 +230,13 @@ CREATE TABLE `EstadisticasDeProduccion` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Formato` (
+CREATE TABLE `formato` (
   `yFecha` DATETIME NULL,
   `ActivayFecha` TINYINT(1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE ADOPCIONES` (
+CREATE TABLE `libro de adopciones` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -255,7 +255,7 @@ CREATE TABLE `LIBRO DE ADOPCIONES` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE DEFUNCIONES` (
+CREATE TABLE `libro de defunciones` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -274,7 +274,7 @@ CREATE TABLE `LIBRO DE DEFUNCIONES` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE DIVORCIOS` (
+CREATE TABLE `libro de divorcios` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -293,7 +293,7 @@ CREATE TABLE `LIBRO DE DIVORCIOS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE JUICIOS` (
+CREATE TABLE `libro de juicios` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -313,7 +313,7 @@ CREATE TABLE `LIBRO DE JUICIOS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE MARGINACIONES` (
+CREATE TABLE `libro de marginaciones` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -332,7 +332,7 @@ CREATE TABLE `LIBRO DE MARGINACIONES` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE MATRIMONIOS` (
+CREATE TABLE `libro de matrimonios` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -353,7 +353,7 @@ CREATE TABLE `LIBRO DE MATRIMONIOS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE MODIFICACIONES` (
+CREATE TABLE `libro de modificaciones` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -372,7 +372,7 @@ CREATE TABLE `LIBRO DE MODIFICACIONES` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE NACIDO MUERTO` (
+CREATE TABLE `libro de nacido muerto` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -395,7 +395,7 @@ CREATE TABLE `LIBRO DE NACIDO MUERTO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE NACIMIENTOS` (
+CREATE TABLE `libro de nacimientos` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -416,7 +416,7 @@ CREATE TABLE `LIBRO DE NACIMIENTOS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE NACIMIENTOS_MAY60` (
+CREATE TABLE `libro de nacimientos_may60` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -437,7 +437,7 @@ CREATE TABLE `LIBRO DE NACIMIENTOS_MAY60` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE REGIMENES` (
+CREATE TABLE `libro de regimenes` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -458,7 +458,7 @@ CREATE TABLE `LIBRO DE REGIMENES` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE REPOSICIONES` (
+CREATE TABLE `libro de reposiciones` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -478,7 +478,7 @@ CREATE TABLE `LIBRO DE REPOSICIONES` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `LIBRO DE UNION NO MATRIMONIAL` (
+CREATE TABLE `libro de union no matrimonial` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -497,7 +497,7 @@ CREATE TABLE `LIBRO DE UNION NO MATRIMONIAL` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `MARGINACION` (
+CREATE TABLE `marginacion` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -536,7 +536,7 @@ CREATE TABLE `MARGINACION` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Master` (
+CREATE TABLE `master` (
   `Id_Usuario` INT,
   `Clave` VARCHAR(10),
   `Nombre` VARCHAR(20),
@@ -544,7 +544,7 @@ CREATE TABLE `Master` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `MUNICIPIO` (
+CREATE TABLE `municipio` (
   `IdMunicipio` VARCHAR(4),
   `Municipio` VARCHAR(50),
   `IdDepartamento` VARCHAR(2),
@@ -559,19 +559,19 @@ CREATE TABLE `MUNICIPIO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `NACIONALIDAD` (
+CREATE TABLE `nacionalidad` (
   `IdNacionalidad` INT,
   `Nacionalidad` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `NombreTomo` (
+CREATE TABLE `nombretomo` (
   `IdNomTomo` INT,
   `NomTomo` VARCHAR(100)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARAMETROS` (
+CREATE TABLE `parametros` (
   `IdMunicipio` VARCHAR(4),
   `Nombre del Municipio` VARCHAR(50),
   `Significado` VARCHAR(150),
@@ -694,7 +694,7 @@ CREATE TABLE `PARAMETROS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `ParametrosLibrosDelAño` (
+CREATE TABLE `parametroslibrosdelaño` (
   `IdMunicipio` VARCHAR(4),
   `Nombre del Municipio` VARCHAR(50),
   `LibroNacimientos` SMALLINT,
@@ -790,13 +790,13 @@ CREATE TABLE `ParametrosLibrosDelAño` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARENTESCO` (
+CREATE TABLE `parentesco` (
   `IdParentesco` VARCHAR(2),
   `Parentesco` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE ADOPCION` (
+CREATE TABLE `partida de adopcion` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -858,7 +858,7 @@ CREATE TABLE `PARTIDA DE ADOPCION` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE DEFUNCION` (
+CREATE TABLE `partida de defuncion` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1005,7 +1005,7 @@ CREATE TABLE `PARTIDA DE DEFUNCION` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE DIVORCIO` (
+CREATE TABLE `partida de divorcio` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1111,7 +1111,7 @@ CREATE TABLE `PARTIDA DE DIVORCIO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE JUICIO` (
+CREATE TABLE `partida de juicio` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1166,7 +1166,7 @@ CREATE TABLE `PARTIDA DE JUICIO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE MATRIMONIO` (
+CREATE TABLE `partida de matrimonio` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1292,7 +1292,7 @@ CREATE TABLE `PARTIDA DE MATRIMONIO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE MODIFICACION` (
+CREATE TABLE `partida de modificacion` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1366,7 +1366,7 @@ CREATE TABLE `PARTIDA DE MODIFICACION` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE NACIDO MUERTO` (
+CREATE TABLE `partida de nacido muerto` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1460,7 +1460,7 @@ CREATE TABLE `PARTIDA DE NACIDO MUERTO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE NACIMIENTO` (
+CREATE TABLE `partida de nacimiento` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1584,7 +1584,7 @@ CREATE TABLE `PARTIDA DE NACIMIENTO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE NACIMIENTO_MAY60` (
+CREATE TABLE `partida de nacimiento_may60` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1647,7 +1647,7 @@ CREATE TABLE `PARTIDA DE NACIMIENTO_MAY60` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE REGIMENES` (
+CREATE TABLE `partida de regimenes` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1740,7 +1740,7 @@ CREATE TABLE `PARTIDA DE REGIMENES` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE REPOSICION` (
+CREATE TABLE `partida de reposicion` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1828,7 +1828,7 @@ CREATE TABLE `PARTIDA DE REPOSICION` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA DE UNION NO MATRIMONIAL` (
+CREATE TABLE `partida de union no matrimonial` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1889,7 +1889,7 @@ CREATE TABLE `PARTIDA DE UNION NO MATRIMONIAL` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA NACIMIENTO TESTIGOS` (
+CREATE TABLE `partida nacimiento testigos` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1919,7 +1919,7 @@ CREATE TABLE `PARTIDA NACIMIENTO TESTIGOS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PARTIDA NACIMIENTOS TESTIGOS_MAY60` (
+CREATE TABLE `partida nacimientos testigos_may60` (
   `IdMunicipio` VARCHAR(4),
   `IdLibro` VARCHAR(3),
   `Tomo` VARCHAR(3),
@@ -1949,14 +1949,14 @@ CREATE TABLE `PARTIDA NACIMIENTOS TESTIGOS_MAY60` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PartidasOmitidas` (
+CREATE TABLE `partidasomitidas` (
   `Libro` VARCHAR(3),
   `Tomo` VARCHAR(3),
   `PartidaOmitida` INT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PERSONA` (
+CREATE TABLE `persona` (
   `IdPersona` INT,
   `DUI` VARCHAR(10),
   `NIT` VARCHAR(14),
@@ -2002,13 +2002,13 @@ CREATE TABLE `PERSONA` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `PROFESION` (
+CREATE TABLE `profesion` (
   `IdProfesion` INT,
   `Profesión` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `RESPALDOS` (
+CREATE TABLE `respaldos` (
   `Respaldo` VARCHAR(255),
   `FechaResp` DATETIME NULL,
   `HoraResp` DATETIME NULL,
@@ -2016,7 +2016,7 @@ CREATE TABLE `RESPALDOS` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `ServiciosBrindados` (
+CREATE TABLE `serviciosbrindados` (
   `IdMunicipio` VARCHAR(4),
   `Fecha` DATETIME NULL,
   `Nac` INT,
@@ -2033,56 +2033,56 @@ CREATE TABLE `ServiciosBrindados` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TextoAutentificacion` (
+CREATE TABLE `textoautentificacion` (
   `Id_Texto` VARCHAR(4),
   `TextoAutentificacion` VARCHAR(255),
   `ContinuacionTextAut` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TEXTOCANCELACIONPARTIDASNAC` (
+CREATE TABLE `textocancelacionpartidasnac` (
   `Id_TextoCanc` VARCHAR(4),
   `TextoCancelación` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TextoMarginacion` (
+CREATE TABLE `textomarginacion` (
   `Id_TextoMarginacion` INT,
   `TextoMarginacion` LONGTEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TextoMulta` (
+CREATE TABLE `textomulta` (
   `Id_Texto` VARCHAR(4),
   `TextoPorMulta` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TextoSustitutoDeFirma` (
+CREATE TABLE `textosustitutodefirma` (
   `Id_Texto` VARCHAR(4),
   `TextoNoFirma` VARCHAR(255)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TIPO DE JUICIO` (
+CREATE TABLE `tipo de juicio` (
   `TipoJuicio` VARCHAR(50),
   `PlantillaJuicio` LONGTEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TIPO DE MARGINACION` (
+CREATE TABLE `tipo de marginacion` (
   `IdTipoMarginacion` INT,
   `TipoMarginacion` VARCHAR(50)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TIPO DE MODIFICACION` (
+CREATE TABLE `tipo de modificacion` (
   `IdTipoModificacion` INT,
   `TipoModificacion` VARCHAR(50)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TIPOCERTIFICACION` (
+CREATE TABLE `tipocertificacion` (
   `IdMunicipio` VARCHAR(100),
   `Id_Certificacion` TINYINT UNSIGNED,
   `Introduccion` VARCHAR(255),
@@ -2120,7 +2120,7 @@ CREATE TABLE `TIPOCERTIFICACION` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TipoCertificacionDef` (
+CREATE TABLE `tipocertificaciondef` (
   `IdMunicipio` VARCHAR(100),
   `Id_Certificacion` TINYINT UNSIGNED,
   `Introduccion` VARCHAR(255),
@@ -2150,7 +2150,7 @@ CREATE TABLE `TipoCertificacionDef` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TipoCertificacionMat` (
+CREATE TABLE `tipocertificacionmat` (
   `IdMunicipio` VARCHAR(100),
   `Id_Certificacion` TINYINT UNSIGNED,
   `Introduccion` VARCHAR(255),
@@ -2172,7 +2172,7 @@ CREATE TABLE `TipoCertificacionMat` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `TIPOSELLO` (
+CREATE TABLE `tiposello` (
   `IdMunicipio` VARCHAR(100),
   `Id_Sello` TINYINT UNSIGNED,
   `Sello` TINYINT(1),
@@ -2181,7 +2181,7 @@ CREATE TABLE `TIPOSELLO` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Usuarios` (
+CREATE TABLE `usuarios` (
   `ID_Usuario` INT,
   `Nombre_Usuario` VARCHAR(255),
   `Usuario` VARCHAR(255),
@@ -2192,14 +2192,14 @@ CREATE TABLE `Usuarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `Usuarios_Nivel` (
+CREATE TABLE `usuarios_nivel` (
   `ID_Nivel` INT,
   `Nivel_Usuario` VARCHAR(255),
   `Nivel` FLOAT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC
 SQL);
         DB::statement(<<<'SQL'
-CREATE TABLE `ZUtil` (
+CREATE TABLE `zutil` (
   `Id_Usuario` INT,
   `Clave` VARCHAR(15),
   `Nombre` VARCHAR(20),

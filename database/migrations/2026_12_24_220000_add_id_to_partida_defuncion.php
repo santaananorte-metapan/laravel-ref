@@ -5,10 +5,10 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /** Clave primaria surrogada `id` e índices a `PARTIDA DE DEFUNCION`. */
+    /** Clave primaria surrogada `id` e índices a `partida de defuncion`. */
     public function up(): void
     {
-        DB::statement('ALTER TABLE `PARTIDA DE DEFUNCION`
+        DB::statement('ALTER TABLE `partida de defuncion`
             ADD COLUMN `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT FIRST,
             ADD PRIMARY KEY (`id`),
             ADD INDEX `def_nombre_idx`  (`Nombre`),
@@ -21,7 +21,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        DB::statement('ALTER TABLE `PARTIDA DE DEFUNCION`
+        DB::statement('ALTER TABLE `partida de defuncion`
             DROP INDEX `def_nombre_idx`,
             DROP INDEX `def_ape1_idx`,
             DROP INDEX `def_ape2_idx`,

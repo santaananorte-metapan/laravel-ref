@@ -12,11 +12,11 @@ use Mpdf\Mpdf;
 
 class DefuncionController extends Controller
 {
-    private string $tabla = 'PARTIDA DE DEFUNCION';
+    private string $tabla = 'partida de defuncion';
 
     public function index()
     {
-        $municipios = DB::table('MUNICIPIO')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
+        $municipios = DB::table('municipio')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
         $total = DB::table($this->tabla)->count();
 
         return view('admin.partidas.defuncion.index', compact('municipios', 'total'));
@@ -25,7 +25,7 @@ class DefuncionController extends Controller
     private function construirQuery(Request $r)
     {
         $q = DB::table($this->tabla . ' as n')
-            ->leftJoin('MUNICIPIO as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
+            ->leftJoin('municipio as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
 
         if ($r->filled('q')) {
             $palabras = preg_split('/\s+/', trim($r->input('q')));
@@ -97,7 +97,7 @@ class DefuncionController extends Controller
     public function show($id)
     {
         $p = Defuncion::findOrFail($id);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         return view('admin.partidas.defuncion.detalle', compact('p', 'municipio'));
     }
@@ -105,7 +105,7 @@ class DefuncionController extends Controller
     public function pdf($id)
     {
         $p = Defuncion::findOrFail($id);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         $html = view('admin.partidas.defuncion.pdf', compact('p', 'municipio'))->render();
 

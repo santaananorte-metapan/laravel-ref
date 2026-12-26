@@ -88,21 +88,21 @@ class RolesTest extends TestCase
     public function test_buscador_solo_consulta_los_tipos_permitidos(): void
     {
         // Solo existe la tabla de nacimientos: si consultara otra, daría error.
-        \Illuminate\Support\Facades\Schema::create('PARTIDA DE NACIMIENTO', function ($t) {
+        \Illuminate\Support\Facades\Schema::create('partida de nacimiento', function ($t) {
             $t->id();
             foreach (['IdMunicipio', 'IdLibro', 'Tomo', 'IdPartida', 'Item', 'Folio', 'Nombre', 'PrimerApellido', 'SegundoApellido', 'FechaNacimiento',
                 'Madre', 'PrimerApellidodelaMadre', 'SegundoApellidodelaMadre', 'Padre', 'PrimerApellidodelPadre', 'SegundoApellidodelPadre', 'DUI', 'DUI_Madre', 'DUI_Padre'] as $c) {
                 $t->string($c)->nullable();
             }
         });
-        \Illuminate\Support\Facades\Schema::create('LIBRO DE NACIMIENTOS', function ($t) {
+        \Illuminate\Support\Facades\Schema::create('libro de nacimientos', function ($t) {
             foreach (['IdMunicipio', 'IdLibro', 'Tomo', 'Año'] as $c) $t->string($c)->nullable();
         });
-        \Illuminate\Support\Facades\DB::table('LIBRO DE NACIMIENTOS')->insert([
+        \Illuminate\Support\Facades\DB::table('libro de nacimientos')->insert([
             ['IdMunicipio' => '0203', 'IdLibro' => '160', 'Tomo' => '1', 'Año' => '2000'],
             ['IdMunicipio' => '0203', 'IdLibro' => '161', 'Tomo' => '1', 'Año' => '2001'],
         ]);
-        \Illuminate\Support\Facades\DB::table('PARTIDA DE NACIMIENTO')->insert([
+        \Illuminate\Support\Facades\DB::table('partida de nacimiento')->insert([
             // nació en 1999, pero está en el libro del 2000
             ['IdMunicipio' => '0203', 'IdLibro' => '160', 'Tomo' => '1', 'Nombre' => 'ANA SOFIA', 'PrimerApellido' => 'PRUEBA', 'IdPartida' => 7,
                 'FechaNacimiento' => '1999-12-30', 'Madre' => 'ROSA', 'DUI_Madre' => '00066531 3'],

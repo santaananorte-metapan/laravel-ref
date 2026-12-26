@@ -16,7 +16,7 @@ class PartidaMenorController extends Controller
     {
         return [
             'juicio' => [
-                'tabla' => 'PARTIDA DE JUICIO', 'titulo' => 'Juicios', 'icono' => 'fas fa-gavel',
+                'tabla' => 'partida de juicio', 'titulo' => 'Juicios', 'icono' => 'fas fa-gavel',
                 'buscar' => ['Nombre', 'PrimerApellido', 'SegundoApellido', 'NombreNovio', 'NombreNovia', 'NombreEsposo', 'NombreEsposa', 'NombreFallecido'],
                 'fechaCol' => 'FechaSentencia', 'fechaLabel' => 'Fecha sentencia',
                 'partesLabel' => 'Persona',
@@ -33,7 +33,7 @@ class PartidaMenorController extends Controller
                 'textoFallback' => 'TextoPartida',
             ],
             'reposicion' => [
-                'tabla' => 'PARTIDA DE REPOSICION', 'titulo' => 'Reposiciones', 'icono' => 'fas fa-redo',
+                'tabla' => 'partida de reposicion', 'titulo' => 'Reposiciones', 'icono' => 'fas fa-redo',
                 'buscar' => ['Nombre', 'PrimerApellido', 'SegundoApellido', 'NombreNovio', 'NombreNovia', 'NombreEsposo', 'NombreEsposa', 'NombreFallecido'],
                 'fechaCol' => 'FechaInscripcion', 'fechaLabel' => 'Inscripción',
                 'partesLabel' => 'Persona',
@@ -50,7 +50,7 @@ class PartidaMenorController extends Controller
                 'textoFallback' => 'TextoPartida',
             ],
             'union-no-matrimonial' => [
-                'tabla' => 'PARTIDA DE UNION NO MATRIMONIAL', 'titulo' => 'Unión no matrimonial', 'icono' => 'fas fa-link',
+                'tabla' => 'partida de union no matrimonial', 'titulo' => 'Unión no matrimonial', 'icono' => 'fas fa-link',
                 'buscar' => ['NombreNovio', 'PrimerApellidoNovio', 'SegundoApellidoNovio', 'NombreNovia', 'PrimerApellidoNovia', 'SegundoApellidoNovia'],
                 'fechaCol' => 'FechaInicioUNoMat', 'fechaLabel' => 'Fecha inicio',
                 'partesLabel' => 'Convivientes',
@@ -60,14 +60,14 @@ class PartidaMenorController extends Controller
                 ],
             ],
             'modificacion' => [
-                'tabla' => 'PARTIDA DE MODIFICACION', 'titulo' => 'Modificaciones', 'icono' => 'fas fa-user-edit',
+                'tabla' => 'partida de modificacion', 'titulo' => 'Modificaciones', 'icono' => 'fas fa-user-edit',
                 'buscar' => ['Nombre', 'PrimerApellido', 'SegundoApellido'],
                 'fechaCol' => 'FechaInscripcion', 'fechaLabel' => 'Inscripción',
                 'partesLabel' => 'Persona',
                 'partes' => [['Nombre', 'PrimerApellido', 'SegundoApellido']],
             ],
             'adopcion' => [
-                'tabla' => 'PARTIDA DE ADOPCION', 'titulo' => 'Adopciones', 'icono' => 'fas fa-child',
+                'tabla' => 'partida de adopcion', 'titulo' => 'Adopciones', 'icono' => 'fas fa-child',
                 'buscar' => ['Nombre', 'PrimerApellido', 'SegundoApellido'],
                 'fechaCol' => 'FechaInscripción', 'fechaLabel' => 'Inscripción',
                 'partesLabel' => 'Adoptado',
@@ -86,7 +86,7 @@ class PartidaMenorController extends Controller
     public function index(string $tipo)
     {
         $cfg = $this->cfg($tipo);
-        $municipios = DB::table('MUNICIPIO')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
+        $municipios = DB::table('municipio')->orderBy('Municipio')->get(['IdMunicipio', 'Municipio']);
         $total = DB::table($cfg['tabla'])->count();
 
         return view('admin.partidas.menor.index', compact('cfg', 'municipios', 'total'));
@@ -95,7 +95,7 @@ class PartidaMenorController extends Controller
     private function construirQuery(array $cfg, Request $r)
     {
         $q = DB::table($cfg['tabla'] . ' as n')
-            ->leftJoin('MUNICIPIO as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
+            ->leftJoin('municipio as m', 'n.IdMunicipio', '=', 'm.IdMunicipio');
 
         if ($r->filled('q')) {
             $palabras = preg_split('/\s+/', trim($r->input('q')));
@@ -134,7 +134,7 @@ class PartidaMenorController extends Controller
         $cfg = $this->cfg($tipo);
         $p = DB::table($cfg['tabla'])->where('id', $id)->first();
         abort_unless($p, 404);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         return view('admin.partidas.menor.detalle', compact('cfg', 'p', 'municipio'));
     }
@@ -144,7 +144,7 @@ class PartidaMenorController extends Controller
         $cfg = $this->cfg($tipo);
         $p = DB::table($cfg['tabla'])->where('id', $id)->first();
         abort_unless($p, 404);
-        $municipio = DB::table('MUNICIPIO')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
+        $municipio = DB::table('municipio')->where('IdMunicipio', $p->IdMunicipio)->value('Municipio');
 
         $html = view('admin.partidas.menor.pdf', compact('cfg', 'p', 'municipio'))->render();
         $mpdf = new Mpdf(['format' => 'Letter', 'margin_top' => 16, 'margin_bottom' => 16, 'margin_left' => 16, 'margin_right' => 16]);
